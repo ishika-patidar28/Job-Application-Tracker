@@ -104,6 +104,69 @@ textarea:focus-visible {
   padding: 0 24px;
 }
 
+.dashboard-summary {
+  margin-bottom: 32px;
+}
+
+.dashboard-summary-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.dashboard-summary-heading h2 {
+  margin: 0;
+  color: #172033;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+
+.dashboard-summary-heading p {
+  margin: 6px 0 0;
+  color: #667085;
+  font-size: 14px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.summary-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #e6eaf0;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(16, 24, 40, 0.04);
+}
+
+.summary-card p {
+  margin: 0 0 12px;
+  color: #667085;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.summary-card strong {
+  color: #172033;
+  font-size: 28px;
+  letter-spacing: -0.04em;
+}
+
+.summary-retry-button {
+  padding: 8px 12px;
+  border: 1px solid #d8dee8;
+  border-radius: 8px;
+  background: #fff;
+  color: #344054;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 .form-card,
 .application-card {
   border: 1px solid #e6eaf0;
@@ -196,6 +259,22 @@ textarea:focus-visible {
   background: #1d49b3;
 }
 
+.add-button:disabled,
+.cancel-button:disabled,
+.delete-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.form-actions,
+.detail-actions,
+.card-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 .application-section h2 {
   margin-bottom: 16px;
 }
@@ -220,17 +299,62 @@ textarea:focus-visible {
   transition: border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
 }
 
-a.application-card:hover {
-  transform: translateY(-2px);
-  border-color: #b7c8f4;
-  box-shadow: 0 8px 20px rgba(16, 24, 40, 0.08);
-}
-
 .application-card h3 {
   overflow-wrap: anywhere;
   margin: 0 0 14px;
   color: #172033;
   font-size: 16px;
+}
+
+.application-card h3 a,
+.details-link {
+  color: #2459d3;
+  text-decoration: none;
+}
+
+.application-card h3 a:hover,
+.details-link:hover {
+  text-decoration: underline;
+}
+
+.card-actions {
+  justify-content: space-between;
+  margin-top: 16px;
+}
+
+.details-link {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.delete-button,
+.cancel-button {
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid #d8dee8;
+  border-radius: 8px;
+  background: #fff;
+  color: #344054;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.delete-button {
+  border-color: #fecdca;
+  color: #b42318;
+}
+
+.delete-button:hover:not(:disabled) {
+  background: #fef3f2;
+}
+
+.cancel-button:hover:not(:disabled) {
+  background: #f8fafc;
+}
+
+.form-error {
+  color: #b42318;
+  font-size: 14px;
 }
 
 .application-card p {
@@ -295,6 +419,10 @@ a.application-card:hover {
 
 .detail-card a {
   color: #2459d3;
+}
+
+.detail-actions {
+  margin-top: 22px;
 }
 
 .auth-page {
@@ -415,6 +543,10 @@ a.application-card:hover {
 }
 
 @media (max-width: 850px) {
+  .summary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .application-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -448,6 +580,10 @@ a.application-card:hover {
   .form-grid,
   .application-grid {
     grid-template-columns: 1fr;
+  }
+
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .full-width {

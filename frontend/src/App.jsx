@@ -5,6 +5,7 @@ import ApplicationForm from "./components/ApplicationForm";
 import ApplicationList from "./components/ApplicationList";
 import ApplicationDetails from "./components/ApplicationDetails";
 import AuthPage from "./components/AuthPage";
+import DashboardSummary from "./components/DashboardSummary";
 
 function ProtectedRoute() {
     const { isAuthenticated } = useAuth();
@@ -36,6 +37,7 @@ function Dashboard() {
             </header>
 
             <main className="container">
+                <DashboardSummary />
                 <ApplicationForm />
                 <ApplicationList />
             </main>

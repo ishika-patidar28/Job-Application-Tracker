@@ -1,18 +1,36 @@
 import { useState } from "react";
 import { createApplication } from "../services/jobApplicationService";
 
-function ApplicationForm() {
+const emptyApplication = {
+    companyName: "",
+    jobTitle: "",
+    location: "",
+    salary: "",
+    applicationDate: "",
+    status: "APPLIED",
+    jobUrl: "",
+    notes: "",
+};
 
-    const [application, setApplication] = useState({
-        companyName: "",
-        jobTitle: "",
-        location: "",
-        salary: "",
-        applicationDate: "",
-        status: "APPLIED",
-        jobUrl: "",
-        notes: ""
-    });
+function ApplicationForm({
+    initialApplication,
+    onSubmit,
+    onCancel,
+    title = "Add Job Application",
+    submitLabel = "+ Add Application",
+}) {
+
+    const [application, setApplication] = useState(() => ({
+        ...emptyApplication,
+        ...initialApplication,
+        location: initialApplication?.location ?? "",
+        salary: initialApplication?.salary ?? "",
+        applicationDate: initialApplication?.applicationDate ?? "",
+        jobUrl: initialApplication?.jobUrl ?? "",
+        notes: initialApplication?.notes ?? "",
+    }));
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [errorMessage, setErrorMessage] = useState("");
 
     const handleChange = (e) => {
         setApplication({
@@ -23,35 +41,37 @@ function ApplicationForm() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        setErrorMessage("");
+        setIsSubmitting(true);
 
         try {
-            await createApplication(application);
-
-            alert("Application added successfully!");
-
-            setApplication({
-                companyName: "",
-                jobTitle: "",
-                location: "",
-                salary: "",
-                applicationDate: "",
-                status: "APPLIED",
-                jobUrl: "",
-                notes: ""
-            });
-
-            window.location.reload();
+            const payload = {
+                ...application,
+                salary: application.salary === "" ? null : Number(application.salary),
+            };
+            if (onSubmit) {
+                await onSubmit(payload);
+            } else {
+                await createApplication(payload);
+                window.location.reload();
+            }
 
         } catch (error) {
-            console.error(error);
-            alert("Failed to add application");
+            console.error("Error saving application:", error);
+            setErrorMessage(
+                error.response?.data?.detail
+                || error.response?.data?.message
+                || "Could not save this application. Please try again."
+            );
+        } finally {
+            setIsSubmitting(false);
         }
     };
 
     return (
         <div className="form-card">
 
-            <h2>Add Job Application</h2>
+            <h2>{title}</h2>
 
             <form onSubmit={handleSubmit}>
 
@@ -89,6 +109,7 @@ function ApplicationForm() {
                             placeholder="e.g. Indore"
                             value={application.location}
                             onChange={handleChange}
+                            required
                         />
                     </div>
 
@@ -110,6 +131,7 @@ function ApplicationForm() {
                             name="applicationDate"
                             value={application.applicationDate}
                             onChange={handleChange}
+                            required
                         />
                     </div>
 
@@ -150,9 +172,17 @@ function ApplicationForm() {
 
                 </div>
 
-                <button className="add-button" type="submit">
-                    + Add Application
-                </button>
+                {errorMessage && <p className="form-error" role="alert">{errorMessage}</p>}
+                <div className="form-actions">
+                    <button className="add-button" type="submit" disabled={isSubmitting}>
+                        {isSubmitting ? "Saving..." : submitLabel}
+                    </button>
+                    {onCancel && (
+                        <button className="cancel-button" type="button" onClick={onCancel} disabled={isSubmitting}>
+                            Cancel
+                        </button>
+                    )}
+                </div>
 
             </form>
         </div>
@@ -160,4 +190,3 @@ function ApplicationForm() {
 }
 
 export default ApplicationForm;
-

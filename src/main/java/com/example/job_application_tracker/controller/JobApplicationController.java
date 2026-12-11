@@ -58,12 +58,14 @@ public class JobApplicationController {
         return "Application deleted successfully";
     }
 
+
     @GetMapping("/search")
     public List<JobApplication> searchApplications(
-            @RequestParam String companyName,
-            @AuthenticationPrincipal UserDetails user) {
-        return service.searchApplications(companyName, user.getUsername());
+            @RequestParam String keyword) {
+
+        return service.searchApplications(keyword);
     }
+
 
 
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getApplications } from "../services/jobApplicationService";
+import { deleteApplication, getApplications } from "../services/jobApplicationService";
 import { Link } from "react-router-dom";
 
 function ApplicationList() {
@@ -7,6 +7,8 @@ function ApplicationList() {
     const [searchText, setSearchText] = useState("");
     const [isLoading, setIsLoading] = useState(true);
     const [loadError, setLoadError] = useState(false);
+    const [deleteError, setDeleteError] = useState("");
+    const [deletingId, setDeletingId] = useState(null);
 
     useEffect(() => {
         const loadApplications = async () => {
@@ -23,6 +25,30 @@ function ApplicationList() {
 
         loadApplications();
     }, []);
+
+    const handleDelete = async (id) => {
+        if (!window.confirm("Delete this job application? This cannot be undone.")) {
+            return;
+        }
+
+        setDeleteError("");
+        setDeletingId(id);
+        try {
+            await deleteApplication(id);
+            setApplications((currentApplications) =>
+                currentApplications.filter((application) => application.id !== id)
+            );
+        } catch (error) {
+            console.error("Error deleting application:", error);
+            setDeleteError(
+                error.response?.data?.detail
+                || error.response?.data?.message
+                || "Could not delete this application. Please try again."
+            );
+        } finally {
+            setDeletingId(null);
+        }
+    };
 
     const filteredApplications = applications.filter((application) => {
         const search = searchText.toLowerCase().trim();
@@ -47,6 +73,8 @@ function ApplicationList() {
                 onChange={(e) => setSearchText(e.target.value)}
             />
 
+            {deleteError && <p className="form-error" role="alert">{deleteError}</p>}
+
             {isLoading ? (
                 <div className="empty-state" role="status">Loading your applications...</div>
             ) : loadError ? (
@@ -70,12 +98,15 @@ function ApplicationList() {
             ) : (
                 <div className="application-grid">
                     {filteredApplications.map((application) => (
-                        <Link
+                        <article
                             className="application-card"
                             key={application.id}
-                            to={`/application/${application.id}`}
                         >
-                            <h3>{application.companyName}</h3>
+                            <h3>
+                                <Link to={`/application/${application.id}`}>
+                                    {application.companyName}
+                                </Link>
+                            </h3>
                             <p><strong>Job:</strong> {application.jobTitle}</p>
                             <p><strong>Location:</strong> {application.location || "Not specified"}</p>
                             <p>
@@ -85,7 +116,20 @@ function ApplicationList() {
                                 </span>
                             </p>
                             <p><strong>Date:</strong> {application.applicationDate || "Not specified"}</p>
-                        </Link>
+                            <div className="card-actions">
+                                <Link className="details-link" to={`/application/${application.id}`}>
+                                    View / Edit
+                                </Link>
+                                <button
+                                    className="delete-button"
+                                    type="button"
+                                    onClick={() => handleDelete(application.id)}
+                                    disabled={deletingId === application.id}
+                                >
+                                    {deletingId === application.id ? "Deleting..." : "Delete"}
+                                </button>
+                            </div>
+                        </article>
                     ))}
                 </div>
             )}

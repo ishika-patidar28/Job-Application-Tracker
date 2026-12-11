@@ -51,14 +51,29 @@ public class JobApplicationService {
         repository.delete(findOwnedApplication(id, email));
     }
 
-    public List<JobApplication> searchApplications(String companyName, String email) {
-        return repository.findByOwner_EmailAndCompanyNameContainingIgnoreCase(email, companyName);
-    }
-
     private JobApplication findOwnedApplication(Long id, String email) {
         return repository.findByIdAndOwner_Email(id, email)
-                .orElseThrow(() -> new ResourceNotFoundException("Job application not found with id: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Application not found"));
     }
+
+    public List<JobApplication> searchApplications(String keyword) {
+
+        if (keyword == null || keyword.trim().isEmpty()) {
+            return repository.findAll();
+        }
+
+        String searchKeyword = keyword.trim();
+
+        return repository
+                .findByCompanyNameContainingIgnoreCaseOrJobTitleContainingIgnoreCaseOrLocationContainingIgnoreCase(
+                        searchKeyword,
+                        searchKeyword,
+                        searchKeyword
+                );
+    }
+
+
+
 
     private User getUser(String email) {
         return userRepository.findByEmail(email)

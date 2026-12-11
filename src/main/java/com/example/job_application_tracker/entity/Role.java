@@ -1,15 +1,7 @@
 package com.example.job_application_tracker.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.GenerationType;
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
-@Getter
-@Setter
-@NoArgsConstructor
 @Entity
 public class Role {
 
@@ -20,5 +12,22 @@ public class Role {
     @Column(nullable=false,unique=true)
     private String name;
 
+    public Role() {
+    }
 
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
 }
