@@ -31,7 +31,7 @@ function ApplicationDetails() {
     if (loadError) {
         return (
             <main className="container">
-                <button className="detail-back-button" onClick={() => navigate("/")}>
+                <button className="detail-back-button" onClick={() => navigate("/dashboard")}>
                     ← Back to Dashboard
                 </button>
                 <div className="empty-state" role="alert">
@@ -61,7 +61,7 @@ function ApplicationDetails() {
         setIsDeleting(true);
         try {
             await deleteApplication(id);
-            navigate("/", { replace: true });
+            navigate("/dashboard", { replace: true });
         } catch (error) {
             console.error("Error deleting application:", error);
             setDeleteError(
@@ -75,7 +75,7 @@ function ApplicationDetails() {
 
     return (
         <div className="container">
-            <button className="detail-back-button" onClick={() => navigate("/")}>
+            <button className="detail-back-button" onClick={() => navigate("/dashboard")}>
                 ← Back to Dashboard
             </button>
 

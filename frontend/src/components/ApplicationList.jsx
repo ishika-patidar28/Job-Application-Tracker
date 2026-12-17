@@ -62,7 +62,17 @@ function ApplicationList() {
 
     return (
         <div className="application-section">
-            <h2>My Job Applications</h2>
+            <div className="application-section-heading">
+                <div>
+                    <p className="section-eyebrow">YOUR PIPELINE</p>
+                    <h2>My Job Applications</h2>
+                </div>
+                {!isLoading && !loadError && (
+                    <span className="application-count" aria-live="polite">
+                        {filteredApplications.length} {filteredApplications.length === 1 ? "role" : "roles"}
+                    </span>
+                )}
+            </div>
 
             <input
                 type="text"
@@ -111,7 +121,7 @@ function ApplicationList() {
                             <p><strong>Location:</strong> {application.location || "Not specified"}</p>
                             <p>
                                 <strong>Status:</strong>{" "}
-                                <span className="status">
+                                <span className={`status status-${(application.status || "unknown").toLowerCase()}`}>
                                     {(application.status || "unknown").toLowerCase().replaceAll("_", " ")}
                                 </span>
                             </p>

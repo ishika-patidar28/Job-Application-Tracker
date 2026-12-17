@@ -20,7 +20,7 @@ function AuthPage() {
     const [isSubmitting, setIsSubmitting] = useState(false);
 
     if (isAuthenticated) {
-        return <Navigate to="/" replace />;
+        return <Navigate to="/dashboard" replace />;
     }
 
     const handleSubmit = async (event) => {
@@ -37,7 +37,7 @@ function AuthPage() {
                 });
             } else {
                 await login({ email: email.trim(), password });
-                navigate(location.state?.from?.pathname || "/", { replace: true });
+                navigate(location.state?.from?.pathname || "/dashboard", { replace: true });
             }
         } catch (error) {
             setErrorMessage(getErrorMessage(error));
